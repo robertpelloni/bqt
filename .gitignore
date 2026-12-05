@@ -348,3 +348,7 @@ csharp/obj/
 csharp/bin/
 java/**/*.class
 bqt
+
+# Dependencies (never track)
+node_modules/
+**/node_modules/
