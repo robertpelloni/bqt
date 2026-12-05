@@ -352,3 +352,9 @@ bqt
 # Dependencies (never track)
 node_modules/
 **/node_modules/
+
+# CMake build output (never track)
+build/
+**/build/
+CMakeCache.txt
+CMakeFiles/
