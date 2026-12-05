@@ -10,6 +10,11 @@
 No API keys should ever be hard-coded into the repository.
 - If adding external web services, utilize `.env` files.
 - Copy `.env.example` to `.env` locally before running deployment pipelines.
+- Note that the `bobfilez` shell project handles user-facing web services and OS-level integrations. The BQt kernel itself should remain agnostic to external service keys unless explicitly bridging core telemtry.
+
+No API keys should ever be hard-coded into the repository.
+- If adding external web services, utilize `.env` files.
+- Copy `.env.example` to `.env` locally before running deployment pipelines.
 
 ## 3. Go Compilation (Preferred)
 The easiest way to execute the engine is using the native Go port, which bypasses legacy Qt/CMake evaluation bugs.
@@ -26,3 +31,6 @@ mkdir build && cd build
 cmake -GNinja ..
 ninja
 ```
+
+### Framework Status
+- The native Go path (`internal/audio`) is now stable and includes asynchronous signal/slot dispatch and full DSP node parity for components like `OmniGain` and `OmniFilter`. The C++ legacy build is considered unstable and should only be used when strictly necessary.
