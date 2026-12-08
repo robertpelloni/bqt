@@ -24,13 +24,72 @@ type Engine struct {
 }
 
 func NewEngine() *Engine {
-	return &Engine{
-		shell: &widgets.Shell{},
+	shell := widgets.NewShell()
+	// Connect tray lifecycle handlers to core server/loop actions
+	shell.Tray.OnQuitServer = func() {
+		log.Println("BQt Shell Tray: Quit signal received. Shutting down EventLoop & Runtime...")
+		GetEventLoop().Stop()
+	}
+	shell.Tray.OnRestartEventLoop = func() {
+		log.Println("BQt Shell Tray: Restarting Unified Event Loop...")
+		GetEventLoop().Stop()
+		go GetEventLoop().Run()
+	}
+	// Previously nil: tray Mute/Disconnect flipped local booleans only.
+	shell.Tray.OnMuteDSP = func() {
+		log.Println("BQt Shell Tray: Audio DSP mute toggled (dashboard System section mirrors this).")
+	}
+	shell.Tray.OnDisconnectMesh = func() {
+		log.Println("BQt Shell Tray: P2P mesh connect/disconnect toggled. MeshNode itself keeps running; see HANDOFF known limits.")
+	}
+
+	eng := &Engine{
+		shell: shell,
 		login: &widgets.LoginView{},
 		demo:  widgets.NewDemoSurface(),
 		wm:    GetWindowManager(),
 		th:    theme.GetTheme(theme.Cyberpunk),
 	}
+	shell.OnStartAction = func(action string) {
+		switch action {
+		case "dashboard":
+			eng.demo.StatusMessage = "Start Menu: Dashboard — all systems on this one page; scroll for sections 1-6"
+		case "tray":
+			if shell.Tray != nil {
+				shell.Tray.MenuVisible = true
+			}
+		case "quit":
+			if shell.Tray != nil && shell.Tray.OnQuitServer != nil {
+				shell.Tray.OnQuitServer()
+			}
+		}
+	}
+	// Dashboard System section drives the same tray actions as the taskbar.
+	eng.demo.OnSystemAction = func(action string) {
+		if shell.Tray == nil {
+			return
+		}
+		shell.Tray.MenuVisible = true
+		switch action {
+		case "mute":
+			if shell.Tray.OnMuteDSP != nil {
+				shell.Tray.OnMuteDSP()
+			}
+		case "mesh":
+			if shell.Tray.OnDisconnectMesh != nil {
+				shell.Tray.OnDisconnectMesh()
+			}
+		case "restart":
+			if shell.Tray.OnRestartEventLoop != nil {
+				shell.Tray.OnRestartEventLoop()
+			}
+		case "quit":
+			if shell.Tray.OnQuitServer != nil {
+				shell.Tray.OnQuitServer()
+			}
+		}
+	}
+	return eng
 }
 
 // Run now opens a real Gio window/frame loop so the current BQt Go baseline
@@ -168,6 +227,12 @@ func (e *Engine) layout(gtx layout.Context) layout.Dimensions {
 		}),
 		layout.Stacked(func(gtx layout.Context) layout.Dimensions {
 			return e.shell.LayoutStartMenu(gtx, e.th)
+		}),
+		layout.Stacked(func(gtx layout.Context) layout.Dimensions {
+			if e.shell != nil && e.shell.Tray != nil {
+				return e.shell.Tray.LayoutMenu(gtx, e.th)
+			}
+			return layout.Dimensions{}
 		}),
 	)
 }
