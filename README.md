@@ -93,3 +93,28 @@ BQt incorporates powerful existing engines:
 
 * **JUCE**: Handled via `BobQJuceHost` and mapped into the Go `AudioGraph`.
 * **Ultimate++ (U++)**: Bridged through `BobQUppComponentRegistry` and `BobQUltimatePPHost`.
+
+## Split-off projects (2026-12-16)
+
+Under Robert's split-by-idea direction (generic, standalone,
+minimal-assumption subprojects), these idea-groups were split out of
+BQt into their own repositories. The code remains in this tree too;
+the new homes are where those ideas develop from here.
+
+- **OmniAudio** — https://github.com/robertpelloni/omniaudio —
+  `internal/audio` (plus the signal/event-loop primitives it used
+  from `internal/ui`, now its own `signal/` package there).
+- **OmniMesh** — https://github.com/robertpelloni/omnimesh —
+  `internal/net`, standalone-generic by decision (not merged into
+  any app-shaped project).
+- **bobsgame-native-bridge** —
+  https://github.com/robertpelloni/bobsgame-native-bridge — the
+  OmniBobGame protocol/session/client work (v1.2.61–v1.2.64), now
+  with the bob's game family.
+
+What stays: BQt's Go runtime is the retained Go toolkit core. Its
+data layer (`internal/data`) answers to BobCore (bobfilez's
+fo_core/fo_c_api) per the Dec 16 seam agreement with the
+explorer/OS lane — no fourth data core. bobfilez's consumption of
+BQt is formally cut (bobfilez runs stock Qt 6; the vendored
+libs/bobui pin retires on that lane's next build touch).
