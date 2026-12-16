@@ -1,3 +1,9 @@
+> **ACTIVE — revived 2026-12-16 — Robert's call**
+>
+> The 2026-11-19 freeze on all three toolkit projects (bcs/BTK, bgtk/BOBGUI, bqt/BQt) is lifted. All three are active projects again; no canonical-winner condition applies. (This repo's FROZEN banner was lost in the Dec 5–8 merges and development continued to v1.2.64 on Dec 13; this note restores an explicit status line.)
+>
+> ---
+
 🛠️ ALPHA SOFTWARE UNDER CONSTRUCTION — Use at your own risk. Backwards compatibility not guaranteed.
 
 ```text
