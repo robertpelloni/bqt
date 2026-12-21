@@ -62,3 +62,18 @@ func (s *Sequencer) Stop() {
 func (s *Sequencer) TickBeat() {
 	s.Beat.Emit()
 }
+
+// GetBPM returns the current tempo. Added for dashboard parity so the
+// single-page surface can read back the value it displays.
+func (s *Sequencer) GetBPM() float64 {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.bpm
+}
+
+// IsPlaying reports whether the sequencer is playing.
+func (s *Sequencer) IsPlaying() bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.isPlaying
+}

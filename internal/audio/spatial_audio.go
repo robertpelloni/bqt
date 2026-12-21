@@ -46,8 +46,16 @@ func (sa *SpatialAudio) CalculatePan(x, y float64) float32 {
 	if sa.screenWidth <= 0 {
 		return 0.0
 	}
-	// Map 0 -> -1.0 (Left), screenWidth -> 1.0 (Right)
-	return float32((x / sa.screenWidth) * 2.0 - 1.0)
+	// Map 0 -> -1.0 (Left), screenWidth -> 1.0 (Right), clamped so
+	// out-of-bounds coordinates cannot produce out-of-range pan.
+	pan := (x / sa.screenWidth) * 2.0 - 1.0
+	if pan < -1.0 {
+		pan = -1.0
+	}
+	if pan > 1.0 {
+		pan = 1.0
+	}
+	return float32(pan)
 }
 
 func (sa *SpatialAudio) PlaySpatialClick(deviceId string, x, y float64, volume float64) {

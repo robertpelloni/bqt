@@ -102,28 +102,28 @@ func (ds *DemoSurface) handleClicks(gtx layout.Context) {
 		if ds.VolumeLevel > 1.0 {
 			ds.VolumeLevel = 1.0
 		}
-		ds.StatusMessage = fmt.Sprintf("Audio Param: Master Volume set to %.0f%%", ds.VolumeLevel*100)
+		ds.StatusMessage = fmt.Sprintf("Local dashboard volume set to %.0f%% (drives no audio node)", ds.VolumeLevel*100)
 	}
 	if ds.btnVolDown.Clicked(gtx) {
 		ds.VolumeLevel -= 0.05
 		if ds.VolumeLevel < 0.0 {
 			ds.VolumeLevel = 0.0
 		}
-		ds.StatusMessage = fmt.Sprintf("Audio Param: Master Volume set to %.0f%%", ds.VolumeLevel*100)
+		ds.StatusMessage = fmt.Sprintf("Local dashboard volume set to %.0f%% (drives no audio node)", ds.VolumeLevel*100)
 	}
 	if ds.btnBpmUp.Clicked(gtx) {
 		ds.ClockBpm += 5.0
 		if ds.ClockBpm > 240.0 {
 			ds.ClockBpm = 240.0
 		}
-		ds.StatusMessage = fmt.Sprintf("Audio Param: Master Clock tempo set to %.0f BPM", ds.ClockBpm)
+		ds.StatusMessage = fmt.Sprintf("Local dashboard tempo set to %.0f BPM (backend clock not driven)", ds.ClockBpm)
 	}
 	if ds.btnBpmDown.Clicked(gtx) {
 		ds.ClockBpm -= 5.0
 		if ds.ClockBpm < 40.0 {
 			ds.ClockBpm = 40.0
 		}
-		ds.StatusMessage = fmt.Sprintf("Audio Param: Master Clock tempo set to %.0f BPM", ds.ClockBpm)
+		ds.StatusMessage = fmt.Sprintf("Local dashboard tempo set to %.0f BPM (backend clock not driven)", ds.ClockBpm)
 	}
 	if ds.btnPolyToggle.Clicked(gtx) {
 		switch ds.Polyphony {
@@ -139,31 +139,31 @@ func (ds *DemoSurface) handleClicks(gtx layout.Context) {
 	}
 	// Audio DSP
 	if ds.btnAudioGraph.Clicked(gtx) {
-		ds.open("OmniAudioGraph", "Central DSP graph (internal/audio): native Go nodes with JUCE adapter parity.", "Audio Engine: OmniAudioGraph opened")
+		ds.open("OmniAudioGraph", "Central DSP graph (internal/audio): native Go nodes with JUCE adapter (3 primitives mapped + proxy). Descriptive from here.", "Audio Engine: OmniAudioGraph opened (descriptive)")
 	}
 	if ds.btnSynthesizer.Clicked(gtx) {
-		ds.open("OmniSynthesizer", "Polyphonic Go synthesizer (internal/audio). Voice count follows the Voices control below.", "Audio Engine: OmniSynthesizer opened")
+		ds.open("OmniSynthesizer", "Polyphonic Go synthesizer (internal/audio). Voice count follows the Voices control below. Descriptive from here — this button plays no notes.", "Audio Engine: OmniSynthesizer opened (descriptive)")
 	}
 	if ds.btnFilter.Clicked(gtx) {
-		ds.open("Biquad Filter", "TPT biquad filter (lowpass/highpass/bandpass) in internal/audio. Verified by dsp_math tests.", "Audio Engine: Biquad Filter opened")
+		ds.open("Biquad Filter", "TPT biquad filter (lowpass/highpass/bandpass) in internal/audio. Verified by dsp_math tests. Descriptive from here — this button changes no audio.", "Audio Engine: Biquad Filter opened (descriptive)")
 	}
 	if ds.btnGain.Clicked(gtx) {
-		ds.open("OmniGain", "Thread-safe gain node (internal/audio) emitting GainChanged through the unified EventLoop.", "Audio Engine: OmniGain opened")
+		ds.open("OmniGain", "Thread-safe gain node (internal/audio); it emits GainChanged through the unified EventLoop when driven in backend use. Descriptive from here — this button changes no audio.", "Audio Engine: OmniGain opened (descriptive)")
 	}
 	if ds.btnMasterClock.Clicked(gtx) {
-		ds.open("Master Clock", fmt.Sprintf("Temporal heartbeat at %.0f BPM, firing 16th-note steps across the graph.", ds.ClockBpm), "Audio Engine: MasterClock opened")
+		ds.open("Master Clock", fmt.Sprintf("Dashboard tempo %.0f BPM is local state (BPM control). MasterClock backend with 16th-note signals exists in internal/audio but is not started from here. Descriptive from here.", ds.ClockBpm), "Audio Engine: MasterClock opened (descriptive)")
 	}
 	if ds.btnVoice.Clicked(gtx) {
-		ds.open("Voice Engine", "PCM microphone capture/buffer lifecycle (internal/audio VoiceEngine). STT dispatch is not yet wired; see ROADMAP.", "Audio: VoiceEngine opened (capture ready, STT unwired)")
+		ds.open("Voice Engine", "PCM microphone capture/buffer lifecycle (internal/audio VoiceEngine). Descriptive from here — this button captures nothing; STT dispatch is not yet wired (ROADMAP.md:119).", "Audio: VoiceEngine opened (descriptive)")
 	}
 	if ds.btnMidi.Clicked(gtx) {
-		ds.open("MIDI & MidiMesh", "NoteOn/NoteOff handling and mesh broadcast (internal/audio MidiHandler/MidiMesh).", "Audio: MIDI handler opened")
+		ds.open("MIDI & MidiMesh", "NoteOn/NoteOff handling and mesh broadcast (internal/audio MidiHandler/MidiMesh). Descriptive from here — this button starts no broadcast.", "Audio: MIDI handler opened (descriptive)")
 	}
 	if ds.btnPlayer.Clicked(gtx) {
-		ds.open("Audio Player & Cluster DSP", "Playback plus DistributeDSPTask mesh offload (internal/audio). Watch for offload timeout UI in TODO.", "Audio: Player/Cluster opened")
+		ds.open("Audio Player & Cluster DSP", "Playback plus DistributeDSPTask mesh offload (internal/audio). Watch for offload timeout UI (ROADMAP.md:119). Descriptive from here — this button offloads nothing.", "Audio: Player/Cluster opened (descriptive)")
 	}
 	if ds.btnSequencer.Clicked(gtx) {
-		ds.open("Sequencer", "Step sequencer driven by MasterClock (internal/audio Sequencer). Tempo follows the BPM control.", "Audio: Sequencer opened")
+		ds.open("Sequencer", "Step sequencer backend (internal/audio Sequencer with Play/Stop/SetBPM). Tempo does NOT follow the BPM control from here — BPM is local dashboard state. Descriptive from here.", "Audio: Sequencer opened (descriptive)")
 	}
 	// Kernel & Data
 	if ds.btnUndoStack.Clicked(gtx) {
@@ -172,7 +172,7 @@ func (ds *DemoSurface) handleClicks(gtx layout.Context) {
 	}
 	if ds.btnClipboard.Clicked(gtx) {
 		cb := kernel.GetClipboard()
-		ds.open("Clipboard Sync", fmt.Sprintf("Clipboard text: %d chars. MIME types held: %v (internal/kernel Clipboard).", len(cb.GetText()), cb.MimeTypes()), "Kernel: Clipboard — live contents shown")
+		ds.open("Clipboard", fmt.Sprintf("Clipboard text: %d chars. MIME types held: %v (internal/kernel Clipboard, local only; P2P sync not wired from here — ReceiveRemote exists but no mesh sender calls it).", len(cb.GetText()), cb.MimeTypes()), "Kernel: Clipboard — live local length + MIME shown")
 	}
 	if ds.btnTimeMachine.Clicked(gtx) {
 		// Real action: commit a dashboard snapshot; reports DB/broadcast result honestly.
@@ -180,7 +180,7 @@ func (ds *DemoSurface) handleClicks(gtx layout.Context) {
 		if err != nil {
 			ds.open("Time Machine", fmt.Sprintf("Snapshot FAILED: %v (database not connected in this baseline).", err), "Kernel Ledger: TimeMachine snapshot failed — see popup")
 		} else {
-			ds.open("Time Machine", "Snapshot committed and broadcast to mesh peers (0 peers is normal standalone). Restore/time-travel UI is future work.", "Kernel Ledger: TimeMachine snapshot committed")
+			ds.open("Time Machine", fmt.Sprintf("Snapshot handled and broadcast to mesh peers (%d connected; 0 is normal standalone; no local DB write when unconnected). Restore/time-travel UI is future work.", bqtnet.GetMeshNode().PeerCount()), "Kernel Ledger: TimeMachine snapshot committed")
 		}
 	}
 	if ds.btnSearch.Clicked(gtx) {
@@ -203,13 +203,13 @@ func (ds *DemoSurface) handleClicks(gtx layout.Context) {
 		ds.open("Self Healer, Actions & A11y", fmt.Sprintf("Registered actions: %d. Accessible elements: %d (UpdateTree logs DOM size but does not yet populate elements). SelfHealer intercepts crashes in main (internal/kernel).", kernel.GetActionRegistry().Count(), kernel.GetAccessibilityManager().ElementCount()), "Kernel: SelfHealer/Actions/A11y — live counts shown")
 	}
 	if ds.btnGitKernel.Clicked(gtx) {
-		ds.open("Git Kernel", "In-kernel git/history services (internal/data GitKernel, HistoryReconciler).", "Data: GitKernel opened")
+		ds.open("Git Kernel", "In-kernel git/history services (internal/data GitKernel, HistoryReconciler). AutonomousCommit is deliberately NOT wired here — it executes real git operations and needs a confirmation design. Descriptive from here — this button executes no git operations.", "Data: GitKernel opened (descriptive)")
 	}
 	if ds.btnMeshDB.Clicked(gtx) {
-		ds.open("Mesh DB & VFS", fmt.Sprintf("VFS assets mounted: %d. Pak archive files indexed: %d. Replicated DB: internal/data DistributedDB.", data.GetVFS().AssetCount(), data.GetPakManager().FileCount()), "Data: Mesh DB/VFS — live counts shown")
+		ds.open("Mesh DB & VFS", fmt.Sprintf("VFS assets mounted: %d. Pak archive files indexed: %d. Replicated DB lives in internal/data DistributedDB (replication count not shown).", data.GetVFS().AssetCount(), data.GetPakManager().FileCount()), "Data: Mesh DB/VFS — live VFS/pak counts shown; DB count not shown")
 	}
 	if ds.btnPackages.Clicked(gtx) {
-		ds.open("Package Registry", "Mesh package registry (internal/data PackageRegistry).", "Data: PackageRegistry opened")
+		ds.open("Package Registry", "Mesh package registry (internal/data PackageRegistry). Descriptive from here — this button does not fetch a package.", "Data: PackageRegistry opened (descriptive)")
 	}
 	// Mesh & Streaming
 	if ds.btnMeshNode.Clicked(gtx) {
@@ -219,34 +219,34 @@ func (ds *DemoSurface) handleClicks(gtx layout.Context) {
 	if ds.btnDiscovery.Clicked(gtx) {
 		b := bqtnet.GetDiscoveryBeacon()
 		b.StartBroadcasting(8081)
-		ds.open("P2P Discovery", fmt.Sprintf("Beacon broadcasting on UDP 9999: %v (announces OMNI_NODE:8081 every 5s). Mesh peers connected: %d. Stop via tray mesh toggle design in TODO.", b.IsBroadcasting(), bqtnet.GetMeshNode().PeerCount()), fmt.Sprintf("Network: Discovery broadcasting=%v", b.IsBroadcasting()))
+		ds.open("P2P Discovery", fmt.Sprintf("Beacon broadcasting on UDP 9999: %v (announces OMNI_NODE:8081 every 5s). Mesh peers connected: %d. No stop wired yet — tray mesh toggle only flips local state.", b.IsBroadcasting(), bqtnet.GetMeshNode().PeerCount()), fmt.Sprintf("Network: Discovery broadcasting=%v", b.IsBroadcasting()))
 	}
 	if ds.btnAssetStream.Clicked(gtx) {
-		ds.open("Asset Stream", "Chunked binary asset streaming to the mesh (internal/net StreamAssetToMesh).", "Network: Asset stream opened")
+		ds.open("Asset Stream", "Chunked binary asset streaming to the mesh (internal/net StreamAssetToMesh). Descriptive from here — this button does not send an asset.", "Network: Asset stream opened (descriptive)")
 	}
 	if ds.btnVoiceMesh.Clicked(gtx) {
-		ds.open("Voice/Video/Desktop Streams", "Realtime voice, video, desktop and teleport streams (internal/net streaming protocols).", "Network: Media streams opened")
+		ds.open("Voice/Video/Desktop Streams", "Realtime voice, video, desktop and teleport streams (internal/net streaming protocols). Descriptive from here — this button starts no stream.", "Network: Media streams opened (descriptive)")
 	}
 	if ds.btnMediaStream.Clicked(gtx) {
-		ds.open("Shader Sync & Live Reload", "P2P shader-skin sync and hot reload watchers (internal/ui ShaderSync/LiveReloader).", "Network: ShaderSync opened")
+		ds.open("Shader Sync & Live Reload", "P2P shader-skin sync and hot reload watchers (internal/ui ShaderSync/LiveReloader). Descriptive from here — this button syncs nothing.", "Network: ShaderSync opened (descriptive)")
 	}
 	if ds.btnHealth.Clicked(gtx) {
 		// Real readout: live peer count from the running MeshNode singleton.
-		ds.open("Node Health", fmt.Sprintf("Mesh peers connected now: %d (app node on :8081). Telemetry broadcast: internal/net NodeHealth.", bqtnet.GetMeshNode().PeerCount()), fmt.Sprintf("Network: NodeHealth — %d peer(s) connected", bqtnet.GetMeshNode().PeerCount()))
+		ds.open("Node Health", fmt.Sprintf("Mesh peers connected now: %d (live port in Mesh Node popup). Telemetry type exists (internal/net NodeHealth) but its StartPulse broadcast loop (10s interval when started) is not started by main yet.", bqtnet.GetMeshNode().PeerCount()), fmt.Sprintf("Network: NodeHealth — %d peer(s) connected", bqtnet.GetMeshNode().PeerCount()))
 	}
 	// AI, VM & State
 	if ds.btnAI.Clicked(gtx) {
-		ds.open("AI Assistant", "Completion/repair assistant used by the SelfHealer (internal/vm AIAssistant).", "AI: Assistant opened")
+		ds.open("AI Assistant", "Completion/repair assistant used by the SelfHealer (internal/vm AIAssistant). Descriptive from here — this button requests no completion.", "AI: Assistant opened (descriptive)")
 	}
 	if ds.btnLispVM.Clicked(gtx) {
-		ds.open("Lisp VM", "Embedded Lisp evaluator and VM (internal/vm).", "VM: Lisp VM opened")
+		ds.open("Lisp VM", "Embedded Lisp evaluator and VM (internal/vm). Descriptive from here — this button evaluates nothing.", "VM: Lisp VM opened (descriptive)")
 	}
 	if ds.btnMacros.Clicked(gtx) {
 		// No live readout: internal/vm imports internal/ui (cycle). Stats() exists on MacroRecorder for non-UI callers.
-		ds.open("Macro Recorder", "Record/replay input macros (internal/vm MacroRecorder). Live state not shown here: vm imports ui, so widgets cannot import vm.", "VM: MacroRecorder opened (see note)")
+		ds.open("Macro Recorder", "Record/replay input macros (internal/vm MacroRecorder). Descriptive from here — this button records nothing; live stats hidden (vm imports ui, so widgets cannot import vm).", "VM: MacroRecorder opened (descriptive)")
 	}
 	if ds.btnNeural.Clicked(gtx) {
-		ds.open("Neural Engine / DOM Capture", "Neural inference and neural DOM capture (internal/vm NeuralEngine).", "VM: NeuralEngine opened")
+		ds.open("Neural Engine / DOM Capture", "Neural inference and neural DOM capture (internal/vm NeuralEngine). Descriptive from here — this button runs no inference; live state hidden (vm imports ui, so widgets cannot import vm).", "VM: NeuralEngine opened (descriptive)")
 	}
 	if ds.btnValueTree.Clicked(gtx) {
 		vt := state.GetValueTree()
@@ -266,25 +266,25 @@ func (ds *DemoSurface) handleClicks(gtx layout.Context) {
 		ds.StatusMessage = "UI Action: Drawer Toggled"
 	}
 	if ds.btnTerminal.Clicked(gtx) {
-		ds.open("Widget Gallery: Terminal", "Terminal, Calendar, TableView, CodeEditor, NodeEditor, Plot, ParticleSystem and 30+ widgets live in internal/ui/widgets, each unit-tested.", "UI: Widget gallery opened")
+		ds.open("Widget Gallery: Terminal", "Terminal, Calendar, TableView, CodeEditor, NodeEditor, Plot, ParticleSystem and 30+ widgets live in internal/ui/widgets, each unit-tested. Descriptive from here — this button opens no widget, only this popup.", "UI: Widget gallery opened (descriptive)")
 	}
 	if ds.btnCalendar.Clicked(gtx) {
-		ds.open("Widget Gallery: Calendar", "Calendar/Table/Editor/Node widgets are layout-verified in internal/ui/widgets tests; this page surfaces them by category to avoid subpages.", "UI: Calendar/widgets opened")
+		ds.open("Widget Gallery: Calendar", "Calendar/Table/Editor/Node widgets are layout-verified in internal/ui/widgets tests; this page surfaces them by category to avoid subpages. Descriptive from here — this button opens no widget, only this popup.", "UI: Calendar/widgets opened (descriptive)")
 	}
 	if ds.btnTable.Clicked(gtx) {
-		ds.open("Widget Gallery: Table", "TableView empty-state fallback and cell distribution are covered by table tests in internal/ui/widgets.", "UI: Table/widgets opened")
+		ds.open("Widget Gallery: Table", "TableView empty-state fallback and cell distribution are covered by table tests in internal/ui/widgets. Descriptive from here — this button opens no widget, only this popup.", "UI: Table/widgets opened (descriptive)")
 	}
 	if ds.btnEditor.Clicked(gtx) {
-		ds.open("Widget Gallery: Code Editor", "CodeEditor, DockArea, OmniStudio shell and Scene3D nodes are covered in internal/ui/widgets.", "UI: Editor/widgets opened")
+		ds.open("Widget Gallery: Code Editor", "CodeEditor, DockArea, OmniStudio shell and Scene3D nodes are covered in internal/ui/widgets. Descriptive from here — this button opens no widget, only this popup.", "UI: Editor/widgets opened (descriptive)")
 	}
 	if ds.btnNodes.Clicked(gtx) {
-		ds.open("Widget Gallery: Node Editor", "NodeEditor, ShaderEffect, Raymarcher and RHINode procedural surfaces (internal/ui/widgets).", "UI: Node/widgets opened")
+		ds.open("Widget Gallery: Node Editor", "NodeEditor, ShaderEffect, Raymarcher and RHINode procedural surfaces (internal/ui/widgets). Descriptive from here — this button opens no widget, only this popup.", "UI: Node/widgets opened (descriptive)")
 	}
 	if ds.btnTheme.Clicked(gtx) {
-		ds.open("Theme & Animation", "Palette generation, stylesheet parsing and cubic ease-out animation (internal/ui/theme, internal/ui/anim).", "UI: Theme/Anim opened")
+		ds.open("Theme & Animation", "Palette generation, stylesheet parsing and cubic ease-out animation (internal/ui/theme, internal/ui/anim). Descriptive from here — this button applies no theme.", "UI: Theme/Anim opened (descriptive)")
 	}
 	if ds.btnAnimate.Clicked(gtx) {
-		ds.open("Compute & Haptics", "GPU ComputeKernel dispatch, HapticsEngine proximity and LiveReloader (internal/ui).", "UI: Compute/Haptics opened")
+		ds.open("Compute & Haptics", "GPU ComputeKernel dispatch, HapticsEngine proximity and LiveReloader (internal/ui). Descriptive from here — this button dispatches nothing.", "UI: Compute/Haptics opened (descriptive)")
 	}
 	// WebView navigation mutates the real WebView history/bridge state.
 	if ds.btnWebBack.Clicked(gtx) {
@@ -322,50 +322,58 @@ type tipEntry struct {
 
 func (ds *DemoSurface) updateTooltip() {
 	tips := []tipEntry{
-		{&ds.btnAudioGraph, "[AudioGraph] Central DSP graph: native Go nodes, JUCE parity.", 120},
-		{&ds.btnSynthesizer, "[Synthesizer] Polyphonic synth; set voices with the Voices control.", 120},
-		{&ds.btnFilter, "[Filter] TPT biquad: lowpass / highpass / bandpass.", 120},
-		{&ds.btnGain, "[Gain] Thread-safe volume node with GainChanged signals.", 120},
-		{&ds.btnMasterClock, "[MasterClock] 16th-note heartbeat; tempo from the BPM control.", 120},
-		{&ds.btnVoice, "[Voice] Mic PCM capture. STT dispatch not yet wired.", 120},
-		{&ds.btnMidi, "[MIDI] Note handling + MidiMesh broadcast.", 120},
-		{&ds.btnPlayer, "[Player] Playback + cluster DSP offload to mesh peers.", 120},
-		{&ds.btnSequencer, "[Sequencer] Step patterns locked to MasterClock BPM.", 120},
-		{&ds.btnVolUp, "[Volume] Master gain 0-100% in 5% steps.", 150},
-		{&ds.btnVolDown, "[Volume] Master gain 0-100% in 5% steps.", 150},
-		{&ds.btnBpmUp, "[Tempo] MasterClock 40-240 BPM in 5 BPM steps.", 150},
-		{&ds.btnBpmDown, "[Tempo] MasterClock 40-240 BPM in 5 BPM steps.", 150},
+		{&ds.btnAudioGraph, "[AudioGraph] Descriptive; JUCE adapter info only, this button maps nothing.", 120},
+		{&ds.btnSynthesizer, "[Synthesizer] Descriptive; voices follow the Voices control but this button plays nothing.", 120},
+		{&ds.btnFilter, "[Filter] Descriptive; biquad info only, this button changes no audio.", 120},
+		{&ds.btnGain, "[Gain] Descriptive; gain info only, this button changes no audio.", 120},
+		{&ds.btnMasterClock, "[MasterClock] Descriptive; dashboard BPM is local state, backend clock not started here.", 120},
+		{&ds.btnVoice, "[Voice] Descriptive; mic capture API exists but this button captures nothing; STT unwired.", 120},
+		{&ds.btnMidi, "[MIDI] Descriptive; handling + broadcast APIs exist but this button starts nothing.", 120},
+		{&ds.btnPlayer, "[Player] Descriptive; playback + offload APIs exist but this button offloads nothing.", 120},
+		{&ds.btnSequencer, "[Sequencer] Descriptive; BPM control does not drive the backend sequencer.", 120},
+		{&ds.btnVolUp, "[Volume] Local dashboard gain 0-100% in 5% steps (drives no audio node).", 150},
+		{&ds.btnVolDown, "[Volume] Local dashboard gain 0-100% in 5% steps (drives no audio node).", 150},
+		{&ds.btnBpmUp, "[Tempo] Local dashboard BPM 40-240 in 5 BPM steps (backend clock not driven).", 150},
+		{&ds.btnBpmDown, "[Tempo] Local dashboard BPM 40-240 in 5 BPM steps (backend clock not driven).", 150},
 		{&ds.btnPolyToggle, "[Voices] Cycle synth polyphony 8 > 16 > 4.", 150},
-		{&ds.btnUndoStack, "[UndoStack] Roll back ledgered state changes.", 220},
-		{&ds.btnClipboard, "[Clipboard] P2P shared clipboard buffer.", 220},
-		{&ds.btnTimeMachine, "[TimeMachine] Snapshot and restore system state.", 220},
-		{&ds.btnSearch, "[Search] Query local state and mesh peers.", 220},
-		{&ds.btnPermissions, "[Permissions] Capability/RBAC checks.", 220},
-		{&ds.btnPlugins, "[Plugins] Registry; duplicate registration is rejected.", 220},
-		{&ds.btnConsensus, "[Consensus] Peer agreement + grid compute.", 220},
-		{&ds.btnSelfHeal, "[SelfHealer] Crash interception, AI repair, a11y DOM.", 220},
-		{&ds.btnGitKernel, "[GitKernel] Git/history services in internal/data.", 260},
-		{&ds.btnMeshDB, "[MeshDB/VFS] Replicated DB, Pak archives, image VFS.", 260},
-		{&ds.btnPackages, "[Packages] Mesh package registry.", 260},
-		{&ds.btnMeshNode, "[MeshNode] P2P node started by the app on :8081.", 300},
-		{&ds.btnDiscovery, "[Discovery] Multicast peer discovery heartbeat.", 300},
-		{&ds.btnAssetStream, "[AssetStream] Chunked binary streaming to peers.", 300},
-		{&ds.btnVoiceMesh, "[Streams] Voice, video, desktop, teleport streams.", 300},
-		{&ds.btnMediaStream, "[ShaderSync] P2P shader sync + live reload.", 300},
-		{&ds.btnHealth, "[NodeHealth] Peer telemetry broadcast.", 300},
-		{&ds.btnAI, "[AI] Assistant behind SelfHealer repair reports.", 340},
-		{&ds.btnLispVM, "[LispVM] Embedded Lisp evaluator.", 340},
-		{&ds.btnMacros, "[Macros] Record and replay input macros.", 340},
-		{&ds.btnNeural, "[Neural] Inference + neural DOM capture.", 340},
-		{&ds.btnValueTree, "[ValueTree] Hierarchical params with subscriptions.", 340},
+		{&ds.btnUndoStack, "[UndoStack] Live undo/redo depths shown in popup; this button performs no undo/redo.", 220},
+		{&ds.btnClipboard, "[Clipboard] Live local text length + MIME types shown in popup; P2P sync not wired from here.", 220},
+		{&ds.btnTimeMachine, "[TimeMachine] Commits a snapshot now; result shown in popup (restore UI is future work).", 220},
+		{&ds.btnSearch, "[Search] Live result count shown in popup; local index is a seeded stub.", 220},
+		{&ds.btnPermissions, "[Permissions] Live check; device may-interact result shown in popup.", 220},
+		{&ds.btnPlugins, "[Plugins] Live loaded-plugin count; duplicate registration is rejected.", 220},
+		{&ds.btnConsensus, "[Consensus] Local stub proposal (mesh voting not layered on yet).", 220},
+		{&ds.btnSelfHeal, "[SelfHealer] Live action/a11y counts; crash interception in main.", 220},
+		{&ds.btnGitKernel, "[GitKernel] Descriptive; history services exist but this button executes nothing.", 260},
+		{&ds.btnMeshDB, "[MeshDB/VFS] Live VFS asset + pak counts shown in popup; DB replication count not shown.", 260},
+		{&ds.btnPackages, "[Packages] Descriptive; registry API exists but this button fetches nothing.", 260},
+		{&ds.btnMeshNode, "[MeshNode] Live running/port/peers shown in popup; start is idempotent.", 300},
+		{&ds.btnDiscovery, "[Discovery] Live broadcast state + peer count; no stop wired yet.", 300},
+		{&ds.btnAssetStream, "[AssetStream] Descriptive; streaming API exists but this button sends nothing.", 300},
+		{&ds.btnVoiceMesh, "[Streams] Descriptive; stream APIs exist but this button starts nothing.", 300},
+		{&ds.btnMediaStream, "[ShaderSync] Descriptive; sync API exists but this button syncs nothing.", 300},
+		{&ds.btnHealth, "[NodeHealth] Live peer count; pulse broadcast not started by main yet.", 300},
+		{&ds.btnAI, "[AI] Descriptive; assistant API exists but this button requests nothing.", 340},
+		{&ds.btnLispVM, "[LispVM] Descriptive; evaluator API exists but this button evaluates nothing.", 340},
+		{&ds.btnMacros, "[Macros] Descriptive; recorder API exists but this button records nothing (live stats hidden: vm imports ui).", 340},
+		{&ds.btnNeural, "[Neural] Descriptive; inference API exists but this button runs nothing (live state hidden: vm imports ui).", 340},
+		{&ds.btnValueTree, "[ValueTree] Live param count + keys shown in popup; hierarchical params with subscriptions.", 340},
 		{&ds.btnDialog, "[Dialog] Modal dialog with scrim. Opens in place.", 380},
 		{&ds.btnPopup, "[Popup] Transient in-place feedback card.", 380},
 		{&ds.btnDrawer, "[Drawer] Slide-out navigation drawer.", 380},
-		{&ds.btnTerminal, "[Widgets] Terminal + 30 tested widgets, one gallery entry each.", 380},
-		{&ds.btnTheme, "[Theme] Palettes, stylesheets, animation easing.", 380},
+		{&ds.btnTerminal, "[Widgets] Descriptive gallery entry; opens a popup, not the Terminal widget.", 380},
+		{&ds.btnCalendar, "[Widgets] Descriptive gallery entry; opens a popup, not the Calendar widget.", 380},
+		{&ds.btnTable, "[Widgets] Descriptive gallery entry; opens a popup, not the Table widget.", 380},
+		{&ds.btnEditor, "[Widgets] Descriptive gallery entry; opens a popup, not the Editor widget.", 380},
+		{&ds.btnNodes, "[Widgets] Descriptive gallery entry; opens a popup, not the NodeEditor widget.", 380},
+		{&ds.btnTheme, "[Theme] Descriptive; theme/anim APIs exist but this button applies nothing.", 380},
+		{&ds.btnAnimate, "[Compute] Descriptive; compute/haptics APIs exist but this button dispatches nothing.", 380},
 		{&ds.btnWebBack, "[WebView] History back; safe no-op at the start.", 400},
 		{&ds.btnWebFwd, "[WebView] History forward; safe no-op at the end.", 400},
 		{&ds.btnWebReload, "[WebView] Reload about:bqt in the embedded bridge.", 400},
+		{&ds.btnTrayMute, "[Mute] Drives the Shell Tray mute callback (log-only; drives no audio node).", 440},
+		{&ds.btnTrayMesh, "[Mesh] Drives the Shell Tray mesh-toggle callback (log-only; MeshNode keeps running).", 440},
+		{&ds.btnTrayRestart, "[Restart] Restarts the unified EventLoop via the Shell Tray callback.", 440},
 		{&ds.btnTrayQuit, "[Quit] Stops the EventLoop via the tray. Close the window to fully exit.", 440},
 	}
 	ds.tooltip.Visible = false
@@ -418,7 +426,7 @@ func (ds *DemoSurface) Layout(gtx layout.Context, th theme.Theme) layout.Dimensi
 				&ds.btnVoice, "Voice", &ds.btnMidi, "MIDI", &ds.btnPlayer, "Player", &ds.btnSequencer, "Sequencer"))
 		},
 		func(gtx layout.Context) layout.Dimensions {
-			return ds.renderPanel(gtx, mth, th, "1b · Live Parameters — these change real engine state", func(gtx layout.Context) layout.Dimensions {
+			return ds.renderPanel(gtx, mth, th, "1b · Live Parameters — local dashboard state (only Voices drives the synth widget)", func(gtx layout.Context) layout.Dimensions {
 				return layout.Flex{Axis: layout.Horizontal, Alignment: layout.Middle}.Layout(gtx,
 					layout.Rigid(material.Caption(mth, fmt.Sprintf("Vol %.0f%% ", ds.VolumeLevel*100)).Layout),
 					layout.Rigid(material.Button(mth, &ds.btnVolDown, "Vol -").Layout),

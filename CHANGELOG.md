@@ -1,6 +1,59 @@
 # Changelog
 
+## [1.2.61] - 2026-12-21 /loop 29m Tier-1 fixes (VERIFIED, go test green)
+### Added
+- `Sequencer.GetBPM` / `Sequencer.IsPlaying` mutex-safe read-back accessors (`internal/audio/sequencer.go`) for dashboard parity; existing SetBPM/Play/Stop/TickBeat behavior untouched.
+- TimeMachine success popup now shows the live mesh peer count and discloses broadcast-only behavior when the DB is unconnected (`internal/ui/widgets/demo_surface.go`); NodeHealth popup now states the StartPulse 10s interval.
+### Fixed
+- `SpatialAudio.CalculatePan` now clamps out-of-bounds coordinates to [-1.0, 1.0] (`internal/audio/spatial_audio.go`); in-bounds -1.0/0.0/1.0 expectations unchanged.
+### Verified
+- `go test ./internal/...` all 11 pkgs ok (audio/data/kernel/net/shell/state/ui/anim/theme/widgets/vm); `go vet ./internal/...` clean; `demo_surface.go` gofmt-clean (`sequencer.go`/`spatial_audio.go` flagged only for CRLF-vs-LF endings, pre-existing).
+### Reported
+- Coverage claims carried forward from prior sessions (not re-measured): widgets ~92%, audio ~92%, kernel ~65%, data ~60%, net ~48%.
+### Blocked
+- B2 submodule merge-vs-discard (ultimatepp object unreadable, `git status` fails in submodule) + B3 JUCE CGO + B4 import-cycle split need Robert. CDP crawl beyond `/json/list` and Muse.ai post not run (external send needs 2-model consensus).
 
+## [1.2.60] - 2026-11-14
+### Fixed
+- MeshNode: private ServeMux with idempotent StartNode (second call no longer panics on duplicate pattern; tested on port 0), comma-ok peer JSON handling with nil ledger guard, new IsRunning() accessor. Dashboard Mesh Node shows live running/port/peers. (HANDOFF v1.2.60)
+
+## [1.2.59] - 2026-11-14
+### Fixed
+- DiscoveryBeacon: GetDiscoveryBeacon is now a singleton (was a new beacon per call); StartBroadcasting has nil/error guards and StopBroadcasting/IsBroadcasting. Dashboard Discovery really starts it and reports state+peer count. (HANDOFF v1.2.59)
+
+## [1.2.58] - 2026-11-14
+### Added
+- TimeMachine button really calls CommitState (broadcast-only when DB unconnected); Permissions=live CanInteract check; Consensus really calls ProposeMutation (local stub, labelled); SelfHeal shows live ActionRegistry.Count + Accessibility.ElementCount (count 0 truthful, UpdateTree never populates yet). GitKernel.AutonomousCommit deliberately NOT wired (needs confirmation design). (HANDOFF v1.2.58)
+
+## [1.2.57] - 2026-11-14
+### Added
+- LIVE readouts: Undo=Depth(), Clipboard text/MIME, Search=real GlobalSearch (SEEDED stub index, labelled), MeshDB/VFS=AssetCount/FileCount.
+### Fixed
+- GlobalSearch data race (goroutine appended to shared slice without lock); now holds SearchEngine.mu. Verified with go test -race on kernel/data/widgets per log. (HANDOFF v1.2.57)
+
+## [1.2.56] - 2026-11-14
+### Added
+- LIVE readouts: Health=MeshNode.PeerCount (new mutex-safe accessor), Plugins=PluginManager.GetLoadedPlugins, ValueTree=ParameterCount/Keys (new sorted Keys accessor), MacroRecorder.Stats() accessor added but dashboard-blocked by widgets->vm/audio import cycle (needs NeuralEngine ui-dep interface split; owner/architecture decision). (HANDOFF v1.2.56)
+
+## [1.2.55] - 2026-11-14
+### Added
+- Dashboard Health shows LIVE MeshNode.PeerCount.
+### Other
+- Submodule pointers deliberately NOT committed: juce on local auto-checkpoint, ultimatepp mid-merge (UU uppsrc/CtrlCore/CtrlCore.h). Owner decision required: resolve merge upstream vs discard. (HANDOFF v1.2.55)
+
+## [1.2.54] - 2026-11-14
+### Added
+- Shell.LayoutStartMenu populated (was static 'Applications' label): Dashboard/Tray/Quit actions via Shell.OnStartAction; TestShellStartMenuActions. (HANDOFF v1.2.54)
+
+## [1.2.53] - 2026-11-14
+### Added
+- DemoSurface consolidated: one scrollable page, 6 value-ordered sections, ~40 controls with hover tooltips; Vol/BPM/Voices/WebView/System mutate real state; inspect buttons open explanatory Popup + status line (do not claim backend execution).
+- Tray clarified as in-window taskbar (NOT OS tray); Quit stops EventLoop only. Mute/Mesh wired log-only. scripts/run.ps1 (BelowNormal, logs/). (HANDOFF v1.2.53)
+
+## [1.2.52] - 2026-11-12
+### Other
+- Repository sync: fetched all remotes/tags; all remote feature branches 0 unique unmerged commits vs main. Submodules updated to upstream origin/master tips (juce d60b7a7 / JUCE 9.0.5, ultimatepp 1a56dd3); added build.bat; .gitignore covers nested build_output/ and rust target/. (HANDOFF 2026-11-12 sync)
+- Note: v1.2.0..v1.2.51 entries were never written to this file (only scattered notes in HANDOFF.md); gap recorded, not reconstructed.
 
 ## [1.1.76] - 2026-07-03
 ### Added
