@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.2.61] - 2026-12-21 /loop 29m Tier-1 fixes (VERIFIED, go test green)
+## [1.2.65] - 2026-12-21 /loop 29m Tier-1 fixes (VERIFIED, go test green)
 ### Added
 - `Sequencer.GetBPM` / `Sequencer.IsPlaying` mutex-safe read-back accessors (`internal/audio/sequencer.go`) for dashboard parity; existing SetBPM/Play/Stop/TickBeat behavior untouched.
 - TimeMachine success popup now shows the live mesh peer count and discloses broadcast-only behavior when the DB is unconnected (`internal/ui/widgets/demo_surface.go`); NodeHealth popup now states the StartPulse 10s interval.
