@@ -424,3 +424,6 @@
 - Merged `origin/main` (v1.2.64 native bridge + doc syncs) with `--no-recurse-submodules --no-rebase`; single conflict in `VERSION.md` resolved to v1.2.65, our CHANGELOG entry renumbered `[1.2.61]`→`[1.2.65]` (upstream owns 61–64 in VERSION/commit titles; upstream CHANGELOG was stale at 1.1.76 so our 1.2.52–65 history stands as the record). Upstream never touched `sequencer.go`/`spatial_audio.go`/`demo_surface.go` — Tier-1 fixes auto-kept.
 - Pre-existing working-tree dirt from other lanes (tray/test/doc M/D lines, generated-file deletions) left uncommitted and untouched; submodule pointers untouched (B2 stays with Robert).
 
+## 2026-12-21 /loop 29m push accepted (v1.2.65 live on origin/main)
+- Pushed `644fb3fa94` (merge of v1.2.64 + Tier-1 fixes as v1.2.65): `2de6732..644fb3fa main -> main`, exit 0, `origin/main` verified equal to local HEAD. Post-merge `go vet` clean and `go test ./internal/...` 11/11 ok re-observed on the merged tree. Remaining uncommitted dirt belongs to other lanes (left untouched); `stash@{0}` still holds the superseded README status line; submodule pointers untouched. GitHub notes 3 dependabot alerts (2 moderate, 1 low) on the default branch — flagged for Robert, not acted on (dependency changes are his call).
+
