@@ -161,3 +161,7 @@
 - Verified: go vet + go test ./internal/... (11 pkgs) + cmake compat gate all green; CDP alive, no bqt Muse thread (no post); :8081 refused; Tier-1 kernel/DemoSurface/tray/MeshNode/seam holds. Docs commit limited to governance files + .env.example. VERSION v1.2.65.
 - Blocked: B2/B3/B4 + port + dependabot need Robert.
 
+
+## Phase 5 continuation (2026-12-22 /loop 01:59-05:00, crawl + build)
+- CDP 32-target crawl done, no bqt Muse thread; go build OK; submodule update skipped (owner-blocked); :8081 refused. VERSION v1.2.65.
+
