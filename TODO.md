@@ -188,3 +188,7 @@
 ## 2026-12-22 /loop continuation (clock 01:59-05:00, no submodule update, CDP crawled)
 - Submodule update skipped (destructive vs owner-blocked ahead/merge state); go build OK; CDP 32 targets, no bqt thread (no post); :8081 refused. VERSION v1.2.65. B2/B3/B4/port/dependabot with Robert.
 
+
+## 2026-12-22 /loop P1 kernel flake fixed (test-only timeout 2s to 10s)
+- Verified: focused TestProcessEnvironmentAndDir 6/6 ok; full suite 11 pkgs ok. CDP re-probe refused by policy (blocked). VERSION v1.2.65. Owner calls with Robert.
+

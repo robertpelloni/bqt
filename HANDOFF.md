@@ -542,3 +542,9 @@
 - CDP crawl: 32 targets via 127.0.0.1:9222/json/list (no tabs closed); no bqt Muse.ai thread (generic https://muse.ai/ only) so no post per external-send ladder; GET :8081/ refused again (P1 stands). Gio routes have no web sitemap; in-app manifest stands per prior read.
 - Still blocked: B2/B3/B4 + port + dependabot need Robert. VERSION v1.2.65.
 
+
+## 2026-12-22 /loop P1 kernel flake found + fixed (full suite green)
+- Found: full-suite rerun failed at kernel (~50% flake, 2/4 non-verbose); JSON run pinned TestProcessEnvironmentAndDir; isolated failure is a 2s timeout waiting for cmd.exe spawn output under parallel load, not a wrong expectation.
+- Fixed (test-only): process_test.go 2s to 10s on the three spawn-wait timeouts; focused test 6/6 ok; full go test ./internal/... 11 pkgs ok. Product code untouched. VERSION v1.2.65.
+- CDP/port re-probe refused by policy this pass (recorded blocked, not verified); prior 32-target crawl + :8081-refused stands as reported. Still blocked: B2/B3/B4 + port + dependabot need Robert.
+

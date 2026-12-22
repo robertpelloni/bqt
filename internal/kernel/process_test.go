@@ -29,7 +29,7 @@ func TestProcessBasic(t *testing.T) {
 		if out != "hello" {
 			t.Fatalf("expected output 'hello', got %q", out)
 		}
-	case <-time.After(2 * time.Second):
+	case <-time.After(10 * time.Second):
 		t.Fatal("timed out waiting for output")
 	}
 
@@ -38,7 +38,7 @@ func TestProcessBasic(t *testing.T) {
 		if err != nil {
 			t.Fatalf("process finished with error: %v", err)
 		}
-	case <-time.After(2 * time.Second):
+	case <-time.After(10 * time.Second):
 		t.Fatal("timed out waiting for process to finish")
 	}
 
@@ -67,7 +67,7 @@ func TestProcessEnvironmentAndDir(t *testing.T) {
 		if out != "passed" {
 			t.Fatalf("expected environment var output 'passed', got %q", out)
 		}
-	case <-time.After(2 * time.Second):
+	case <-time.After(10 * time.Second):
 		t.Fatal("timed out waiting for output")
 	}
 }
