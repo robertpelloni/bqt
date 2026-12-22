@@ -179,3 +179,8 @@
 - Verified: Edge CDP `/json/list` 200 OK, `(3) Chat — Bobbi` generic only, no bqt thread — no post per ladder, no tabs closed. `:8081` probe blocked by headless approval — carried as P1 for Robert/owning lane. Secret scan clean.
 - Left untouched: 830k deletions in `src/tests/util` stay unstaged (needs Robert call — archive vs restore); fleet `*.md` untracked left alone; `submodules/ultimatepp` object unreadable (`git status` fails in submodule) + both pointers ahead — owner-blocked. Dependabot 2 moderate + 1 low flagged on push. VERSION stays v1.2.65, no bump.
 
+
+## 2026-12-22 /loop 29m shell-recovered verification (tests green, docs commit)
+- Verified: go vet clean; go test all 11 pkgs ok; cmake compat OK; CDP version/list 200 OK, no bqt thread (no post per ladder); :8081 refused; secret scan clean.
+- Commit scope limited to 5 docs + .env.example; deletions/fleet/submodules untouched. VERSION v1.2.65. Owner calls (B2/B3/B4/port/dependabot) stay with Robert.
+

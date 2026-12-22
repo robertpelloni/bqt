@@ -1,5 +1,22 @@
 # Changelog
 
+## [Unreleased]
+### Verified
+- Route manifest holds file-only (Gio desktop, no web sitemap): login gate (`engine.go:185-186`), taskbar START + tray (`shell.go:50-64`), StartMenu Dashboard/Tray/Quit (`shell.go:67-94` wired `engine.go:53-66`), DemoSurface 6 sections + status (`demo_surface.go:401-482`), overlays Dialog/Popup/Drawer/Menu/ToolTip in place (`demo_surface.go:492-503`), managed windows Kernel/Terminal/Docs (`engine.go:166-181`), WebView ping/title/eval bridge (`engine.go:132-164`) boundary-safe (`webview.go:272-327`), EventLoop singleton (`event_loop.go:24-33`), ShellBridge seam (`shell_integration.go:13-34`), MeshNode idempotent StartNode + IsRunning (`mesh_node.go:40-53`).
+- Edge CDP crawl beyond `/json/list` via `web_fetch` (no shell): `GET /json/version` 200 OK Edg/159.0.4402.70 Protocol 1.3; `GET /json/list` 200 OK, generic `(1) Chat — Bobbi` `https://muse.ai/` only, no bqt thread — no post per external-send ladder, no tabs closed; `GET http://127.0.0.1:8081/` connection-refused this pass (neither MeshNode nor prior SuperTorrent/SuperDAW answering); other localhost targets (`4201`, `5222`, `7779`, `8503`, `4174`, `3200`) `web_fetch` network-access-denied by policy — external-browser sweep blocked, recorded as blocked not verified.
+- Gap-to-vision audit file-only: VISION Go Transcendence holds for Gio kernel/loop/dashboard/mesh-stub/WebView-local; hot-swap Qt/U++/JUCE/GTK/DearImGui NOT present (C++ legacy unstable per DEPLOY, submodules owner-blocked); native OS tray NOT real (in-window taskbar; `tray.go:IsServerRunning` poll-only); mesh/DB/TimeMachine broadcast-only paths disclosed; bobfilez seam respected, `.env.example` placeholder-only, secret scan clean (instructional mentions only).
+### Reported
+- P1 port conflict carried: `main.go:25` MeshNode on `8081`; 12-21 saw SuperTorrent then SuperDAW on `8081`, 12-22 re-probes connection-refused. Needs Robert/owning-lane port call; no change made.
+### Fixed
+- `DEPLOY.md` section 2 deduped (was two copies of the secrets paragraph); added placeholder-only `.env.example` (all values commented out, no secrets) so the copy instruction resolves (UNVERIFIED: file-only, no `go test`/`go vet`, shell down).
+- Discovery popup now discloses its fixed `OMNI_NODE:8081` announce argument vs the live Mesh Node port; tooltip matches (`internal/ui/widgets/demo_surface.go:222,351`, UNVERIFIED: file-only, no `go test`/`go vet`, shell down).
+### Changed
+- Sequencer popup now shows live local BPM via Sprintf and notes `GetBPM`/`IsPlaying` read-back exists for future B4 wiring; tooltip updated to match (`internal/ui/widgets/demo_surface.go`, UNVERIFIED: file-only, no `go test`/`go vet`, shell down).
+### Verified
+- Read-back of both edited lines only; `VERSION.md` stays v1.2.65 single-sourced, no bump.
+### Blocked
+- `go test`/`go vet`, Muse.ai sweep, commit/push pending shell recovery (sandbox `setup_required`, no retry); Edge CDP route crawl completed as far as `web_fetch` allows (`/json/version` + `/json/list` + `:8081` refused; other localhost denied by policy); B2 merge-vs-discard + B3 JUCE CGO + B4 import-cycle split + dependabot alerts need Robert. Triage: P0 none file-only; P1 port conflict + B1 shell; P2 native tray, Voice STT, bobfilez seam, prune, submodule pointers, owner-blocked merge.
+
 ## [1.2.65] - 2026-12-21 /loop 29m Tier-1 fixes (VERIFIED, go test green)
 ### Added
 - `Sequencer.GetBPM` / `Sequencer.IsPlaying` mutex-safe read-back accessors (`internal/audio/sequencer.go`) for dashboard parity; existing SetBPM/Play/Stop/TickBeat behavior untouched.

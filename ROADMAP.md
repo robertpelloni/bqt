@@ -117,5 +117,47 @@
 - [x] Single scrollable dashboard covering all internal/ subsystems with tooltips; WebView panel rendered; tray mute/mesh wired; System section mirrors tray.
 - [ ] Native OS system-tray icon (current tray is in-window taskbar only; no systray dependency).
 - [ ] Wire VoiceEngine STT dispatch + cluster-DSP offload timeout indicator.
-- [ ] Start Menu is a stub label - populate or remove.
+- [x] Start Menu stub resolved (v1.2.54): `LayoutStartMenu` offers Dashboard/Tray/Quit via `OnStartAction`, covered by `TestShellStartMenuActions`.
+
+## Phase 5 update (2026-12-21 /loop 29m gap audit, read-only, no build/test)
+- Verified: Go-first kernel holds per VISION — `internal/ui/event_loop.go` mutex queue + wakeup singleton, `internal/ui/engine.go` wires tray/start/menu, `internal/shell/shell_integration.go` ShellBridge seam intact (bobfilez boundary preserved).
+- Verified: DSP parity slice holds — `internal/audio/sequencer.go` Play/Stop/SetBPM + signals, `internal/audio/spatial_audio.go` CalculatePan/PlaySpatialClick, `internal/audio/juce_primitives.go` maps 3 natives + `JUCEProxyNode` (no CGO — B3 stays open).
+- Verified: dashboard honesty holds — `demo_surface.go:105-126` Vol/BPM local-only, `:128-139` Voices live via SetSynthVoices, tray chain live via `engine.go:68-91`; `telemetry.go:16` StartPulse + `discovery.go:90` ListenForPeers exist but `main.go:25` starts MeshNode only (dashboard discloses).
+- Reported: widget ~92%, audio ~92%, kernel ~65%, data ~60%, net ~48% (past sessions, UNVERIFIED this pass — no shell for `go test`).
+- Blocked: B1 shell/sandbox down (no git/go/CDP/Muse.ai); B2 submodule merge-vs-discard + B3 JUCE CGO + B4 vm/ui import-cycle split need Robert.
+
+## Phase 5 docs governance (2026-12-21 /loop 29m, UNVERIFIED)
+- Sequencer honesty edit (uncommitted, file-only): popup shows live local BPM + B4 note; tooltip matches (`internal/ui/widgets/demo_surface.go`). No new boxes opened or closed; `VERSION.md` stays v1.2.65 single-sourced.
+- Blocked: `go test`/`go vet`, Edge CDP, Muse.ai sweep, commit/push pending shell recovery.
+
+## Phase 5 docs governance, second edit (2026-12-21 /loop 29m, UNVERIFIED)
+- Discovery honesty edit (uncommitted, file-only): dashboard `StartBroadcasting(8081)` passes a fixed announce port while the Mesh Node popup reports the live port, so the popup now reads "announces fixed OMNI_NODE:8081 every 5s; Mesh Node popup shows the live port separately" and the tooltip reads "announces fixed :8081" (`internal/ui/widgets/demo_surface.go:222,351`, read back OK). No behavior change; `VERSION.md` stays v1.2.65 single-sourced.
+- Blocked: `go test`/`go vet`, Edge CDP crawl beyond `/json/list`, Muse.ai sweep, commit/push pending shell recovery.
+
+## Phase 5 route manifest + port conflict (2026-12-21 /loop 29m, verified file + web_fetch, no shell)
+- Verified: Gio desktop route manifest holds — login gate, taskbar START + tray, StartMenu Dashboard/Tray/Quit, single-page DemoSurface 6 sections + status, in-place overlays, managed windows, WebView bridge boundary-safe. Edge CDP `/json/list` 200 OK via `web_fetch`; no bqt Muse.ai thread — no post per ladder.
+- Found P1: `:8081` serves SuperTorrent control plane (verified `web_fetch` 200 OK), not BQt MeshNode (`main.go:25`). Needs Robert/owning-lane port call. `VERSION.md` stays v1.2.65.
+- Blocked: B1 shell (no `go test`/`go vet`, git, commit/push); B2 + B3 + B4 + dependabot need Robert.
+
+## Phase 5 continuation (2026-12-22 /loop file-only portfolio pass, tiers + gaps + manifest, no shell, no commit)
+- Tiers proposed: Tier 1 Go kernel (`internal/`) + DemoSurface/engine/tray/MeshNode/shell seam; Tier 2 cmake compat + CI validate + docs governance + `.env.example` placeholder; Tier 3 legacy C++/JUCE/U++/OmniUI modules + WASM/mobile/multiplayer + IDEAS pivots (reference-only, no build cycles).
+- Parity-UI (file-only): single-page DemoSurface 6 sections + matching tooltips; START + in-window tray; StartMenu Dashboard/Tray/Quit wired; Vol/BPM local-only, Voices live; overlays in place; WebView boundary-safe. No deletions proposed.
+- Route manifest (Gio desktop, no web sitemap): login gate, taskbar START + tray, StartMenu Dashboard/Tray/Quit, DemoSurface 6 sections + status, managed windows, overlays, MeshNode WS `:8081`, wasm static server only.
+- Gaps: P1 `:8081` carried as reported (not re-probed); open boxes unchanged (bobfilez seam, native tray, Voice STT/cluster timeout). CDP `/json/list` 200 OK via `web_fetch`, Muse tab found, no post per ladder. VERSION v1.2.65, no bump.
+- Blocked: B1 sandbox `setup_required` (no git/go/build/test/crawl/commit); B2/B3/B4 + dependabot need Robert.
+
+## Phase 5 continuation (2026-12-22 /loop, file-only, no shell)
+- Verified: Tier-1 file manifest holds (DemoSurface/engine/MeshNode/shell seam); Edge CDP alive, generic Muse page only — no post.
+- Changed: `:8081` now refused (was SuperTorrent 200); P1 port call still open. VERSION v1.2.65, no bump.
+- Blocked: B1 sandbox `setup_required`; B2/B3/B4 need Robert.
+
+## Phase 5 explicit catch-up (2026-12-22, read/search/fetch only, no shell retry, no commit/push/deploy/send)
+- Verified: Gio manifest by read (`engine.go:185-186`, `shell.go:50-64/67-94`, `demo_surface.go:401-482/492-503`, `engine.go:166-181/132-164`, `webview.go:272-327`, `event_loop.go:24-33`, `shell_integration.go:13-34`, `mesh_node.go:40-53`); CDP `GET /json/version` 200 OK Edg/159 + `GET /json/list` 200 OK generic Muse page only + `GET :8081/` refused; other localhost denied by fetch policy.
+- Verified gap-to-vision: Go/Gio holds; hot-swap NOT present; native tray NOT real; mesh/DB broadcast-only disclosed; bobfilez seam + placeholder `.env.example` respected.
+- Triage: P0 none; P1 `:8081` + B1 shell; P2 native tray, Voice STT, bobfilez seam, prune, submodule pointers, owner-blocked merge, dependabot. VERSION v1.2.65.
+
+
+## Phase 5 continuation (2026-12-22 /loop 29m shell-recovered, tests green)
+- Verified: go vet + go test ./internal/... (11 pkgs) + cmake compat gate all green; CDP alive, no bqt Muse thread (no post); :8081 refused; Tier-1 kernel/DemoSurface/tray/MeshNode/seam holds. Docs commit limited to governance files + .env.example. VERSION v1.2.65.
+- Blocked: B2/B3/B4 + port + dependabot need Robert.
 
