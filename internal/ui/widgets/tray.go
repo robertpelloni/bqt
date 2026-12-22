@@ -61,6 +61,16 @@ func NewTrayIcon() *TrayIcon {
 	}
 }
 
+// IsMuted reports whether the DSP mute toggle is engaged.
+func (t *TrayIcon) IsMuted() bool { return t.isMuted }
+
+// IsMeshActive reports whether the P2P mesh is currently connected.
+func (t *TrayIcon) IsMeshActive() bool { return t.isMeshActive }
+
+// IsServerRunning reports whether the server lifecycle is still up.
+// A native OS tray host can poll this to drive a real window close.
+func (t *TrayIcon) IsServerRunning() bool { return t.serverRunning }
+
 // LayoutIcon renders the tray icon button inside the taskbar.
 func (t *TrayIcon) LayoutIcon(gtx layout.Context, th theme.Theme) layout.Dimensions {
 	mth := material.NewTheme()

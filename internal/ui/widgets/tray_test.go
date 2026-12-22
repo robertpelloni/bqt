@@ -121,3 +121,39 @@ func TestTrayIconMenuClickActions(t *testing.T) {
 		t.Fatalf("expected serverRunning=false, quit callback fired, got running=%v, status=%s", tray.serverRunning, tray.StatusText)
 	}
 }
+
+func TestTrayIconStateAccessors(t *testing.T) {
+	tray := NewTrayIcon()
+	if tray.IsMuted() {
+		t.Errorf("expected IsMuted false initially")
+	}
+	if !tray.IsMeshActive() {
+		t.Errorf("expected IsMeshActive true initially")
+	}
+	if !tray.IsServerRunning() {
+		t.Errorf("expected IsServerRunning true initially")
+	}
+
+	var ops op.Ops
+	gtx := layout.Context{Ops: &ops}
+	th := theme.GetTheme(theme.Cyberpunk)
+	tray.MenuVisible = true
+
+	tray.btnMute.Click()
+	tray.LayoutMenu(gtx, th)
+	if !tray.IsMuted() {
+		t.Errorf("expected IsMuted true after mute click")
+	}
+
+	tray.btnDisconnect.Click()
+	tray.LayoutMenu(gtx, th)
+	if tray.IsMeshActive() {
+		t.Errorf("expected IsMeshActive false after disconnect click")
+	}
+
+	tray.btnQuit.Click()
+	tray.LayoutMenu(gtx, th)
+	if tray.IsServerRunning() {
+		t.Errorf("expected IsServerRunning false after quit click")
+	}
+}

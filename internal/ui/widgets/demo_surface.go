@@ -163,7 +163,7 @@ func (ds *DemoSurface) handleClicks(gtx layout.Context) {
 		ds.open("Audio Player & Cluster DSP", "Playback plus DistributeDSPTask mesh offload (internal/audio). Watch for offload timeout UI (ROADMAP.md:119). Descriptive from here — this button offloads nothing.", "Audio: Player/Cluster opened (descriptive)")
 	}
 	if ds.btnSequencer.Clicked(gtx) {
-		ds.open("Sequencer", "Step sequencer backend (internal/audio Sequencer with Play/Stop/SetBPM). Tempo does NOT follow the BPM control from here — BPM is local dashboard state. Descriptive from here.", "Audio: Sequencer opened (descriptive)")
+		ds.open("Sequencer", fmt.Sprintf("Step sequencer backend (internal/audio Sequencer with Play/Stop/SetBPM + GetBPM/IsPlaying read-back). Dashboard tempo %.0f BPM is local state and does NOT drive the backend (wiring blocked: widgets->audio would cycle via audio->ui; see B4). Descriptive from here.", ds.ClockBpm), "Audio: Sequencer opened (descriptive)")
 	}
 	// Kernel & Data
 	if ds.btnUndoStack.Clicked(gtx) {
@@ -219,7 +219,7 @@ func (ds *DemoSurface) handleClicks(gtx layout.Context) {
 	if ds.btnDiscovery.Clicked(gtx) {
 		b := bqtnet.GetDiscoveryBeacon()
 		b.StartBroadcasting(8081)
-		ds.open("P2P Discovery", fmt.Sprintf("Beacon broadcasting on UDP 9999: %v (announces OMNI_NODE:8081 every 5s). Mesh peers connected: %d. No stop wired yet — tray mesh toggle only flips local state.", b.IsBroadcasting(), bqtnet.GetMeshNode().PeerCount()), fmt.Sprintf("Network: Discovery broadcasting=%v", b.IsBroadcasting()))
+		ds.open("P2P Discovery", fmt.Sprintf("Beacon broadcasting on UDP 9999: %v (announces fixed OMNI_NODE:8081 every 5s; Mesh Node popup shows the live port separately). Mesh peers connected: %d. No stop wired yet — tray mesh toggle only flips local state.", b.IsBroadcasting(), bqtnet.GetMeshNode().PeerCount()), fmt.Sprintf("Network: Discovery broadcasting=%v", b.IsBroadcasting()))
 	}
 	if ds.btnAssetStream.Clicked(gtx) {
 		ds.open("Asset Stream", "Chunked binary asset streaming to the mesh (internal/net StreamAssetToMesh). Descriptive from here — this button does not send an asset.", "Network: Asset stream opened (descriptive)")
@@ -330,7 +330,7 @@ func (ds *DemoSurface) updateTooltip() {
 		{&ds.btnVoice, "[Voice] Descriptive; mic capture API exists but this button captures nothing; STT unwired.", 120},
 		{&ds.btnMidi, "[MIDI] Descriptive; handling + broadcast APIs exist but this button starts nothing.", 120},
 		{&ds.btnPlayer, "[Player] Descriptive; playback + offload APIs exist but this button offloads nothing.", 120},
-		{&ds.btnSequencer, "[Sequencer] Descriptive; BPM control does not drive the backend sequencer.", 120},
+		{&ds.btnSequencer, "[Sequencer] Descriptive; BPM control does not drive the backend (GetBPM/IsPlaying exist for future B4 wiring).", 120},
 		{&ds.btnVolUp, "[Volume] Local dashboard gain 0-100% in 5% steps (drives no audio node).", 150},
 		{&ds.btnVolDown, "[Volume] Local dashboard gain 0-100% in 5% steps (drives no audio node).", 150},
 		{&ds.btnBpmUp, "[Tempo] Local dashboard BPM 40-240 in 5 BPM steps (backend clock not driven).", 150},
@@ -348,7 +348,7 @@ func (ds *DemoSurface) updateTooltip() {
 		{&ds.btnMeshDB, "[MeshDB/VFS] Live VFS asset + pak counts shown in popup; DB replication count not shown.", 260},
 		{&ds.btnPackages, "[Packages] Descriptive; registry API exists but this button fetches nothing.", 260},
 		{&ds.btnMeshNode, "[MeshNode] Live running/port/peers shown in popup; start is idempotent.", 300},
-		{&ds.btnDiscovery, "[Discovery] Live broadcast state + peer count; no stop wired yet.", 300},
+		{&ds.btnDiscovery, "[Discovery] Live broadcast state + peer count; announces fixed :8081, no stop wired yet.", 300},
 		{&ds.btnAssetStream, "[AssetStream] Descriptive; streaming API exists but this button sends nothing.", 300},
 		{&ds.btnVoiceMesh, "[Streams] Descriptive; stream APIs exist but this button starts nothing.", 300},
 		{&ds.btnMediaStream, "[ShaderSync] Descriptive; sync API exists but this button syncs nothing.", 300},

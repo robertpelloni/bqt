@@ -107,7 +107,7 @@ func TestDemoSurfaceButtonInteractions(t *testing.T) {
 		t.Errorf("expected BPM to return to %f, got %f", initBpm, ds.ClockBpm)
 	}
 
-	// Test Polyphony toggle click (cycles 8 -> 16 -> 32 -> 64 -> 4 -> 8)
+	// Test Polyphony toggle click (cycles 8 -> 16 -> 4 -> 8)
 	ds.btnPolyToggle.Click()
 	ds.Layout(gtx, th)
 	if ds.Polyphony != 16 {

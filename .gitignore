@@ -336,6 +336,7 @@ build_output/
 **/.build_success
 !/.build_success
 OmniUI/omnicore/rust/target/
+rust/target/
 CMakeFiles
 CTestTestfile.cmake
 cmake_install.cmake
@@ -358,3 +359,6 @@ build/
 **/build/
 CMakeCache.txt
 CMakeFiles/
+
+# Local run logs from scripts/run.ps1 (never track)
+logs/
