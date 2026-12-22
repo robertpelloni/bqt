@@ -192,3 +192,7 @@
 ## 2026-12-22 /loop P1 kernel flake fixed (test-only timeout 2s to 10s)
 - Verified: focused TestProcessEnvironmentAndDir 6/6 ok; full suite 11 pkgs ok. CDP re-probe refused by policy (blocked). VERSION v1.2.65. Owner calls with Robert.
 
+
+## 2026-12-22 /loop budget-exhausted check (02:40)
+- CDP/:8081 via web_fetch denied by policy (blocked); no code changes; suite green at a1667fa. VERSION v1.2.65. Owner calls with Robert.
+

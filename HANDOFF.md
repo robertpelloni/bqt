@@ -548,3 +548,7 @@
 - Fixed (test-only): process_test.go 2s to 10s on the three spawn-wait timeouts; focused test 6/6 ok; full go test ./internal/... 11 pkgs ok. Product code untouched. VERSION v1.2.65.
 - CDP/port re-probe refused by policy this pass (recorded blocked, not verified); prior 32-target crawl + :8081-refused stands as reported. Still blocked: B2/B3/B4 + port + dependabot need Robert.
 
+
+## 2026-12-22 /loop budget-exhausted check (02:40, +40min vs 01:59 start)
+- web_fetch denied for CDP /json/list + :8081 this pass (recorded blocked, not verified); prior 32-target crawl + refused-port stands as reported. No code changes: all open Tier-1 gaps need Robert (B2/B3/B4/port). Full suite green at a1667fa. VERSION v1.2.65.
+
